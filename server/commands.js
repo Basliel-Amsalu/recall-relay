@@ -1,4 +1,5 @@
 export function parseCommand(text = '') {
+  if (typeof text !== 'string') return {name: 'help'};
   const match = text.trim().match(/^\/([a-z]+)(?:@[A-Za-z0-9_]+)?(?:\s+([\s\S]*))?$/);
   if (!match) return {name: 'help'};
   const [, name, raw = ''] = match;
@@ -12,6 +13,7 @@ export function parseCommand(text = '') {
   return {name: ['start', 'help', 'study', 'cards', 'stats'].includes(name) ? name : 'help'};
 }
 export function parseCallback(data = '') {
+  if (typeof data !== 'string') return {name: 'error', message: 'That button is invalid. Send /study for a fresh card.'};
   const reveal = data.match(/^r:([a-f0-9]{16}):([1-9]\d{0,8})$/);
   if (reveal) return {name: 'reveal', id: reveal[1], version: Number(reveal[2])};
   const grade = data.match(/^g:(again|good|easy):([a-f0-9]{16}):([1-9]\d{0,8})$/);
