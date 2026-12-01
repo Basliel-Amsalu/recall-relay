@@ -87,7 +87,7 @@ $('import-open').addEventListener('click', () => $('import-file').click());
 $('import-file').addEventListener('change', async event => {
   const file = event.target.files?.[0]; if (!file) return;
   try {
-    if (file.size > 200000) throw new Error('Choose a deck smaller than 200 KB.');
+    if (file.size > 1000000) throw new Error('Choose a deck smaller than 1 MB.');
     const next = validateDeck(JSON.parse(await file.text()));
     if (!confirm(`Replace the browser deck with ${next.length} imported cards? Export your current deck first if you want to keep it.`)) return;
     if (persist(next, true)) {currentId = null; revealed = false; render(); announce('Deck imported. Telegram cards are separate and were not changed.');}
@@ -104,3 +104,4 @@ fetch('https://recall-relay.issue-atlas.workers.dev/api/health').then(r => r.jso
   $('bot-state').textContent = health.botConfigured ? 'Telegram service configured · private owner-only demo.' : 'Telegram credentials are not connected yet. Browser practice works now.';
   if (health.botConfigured && /^[A-Za-z0-9_]{5,32}$/.test(health.botUsername || '')) {$('bot-link').href = `https://t.me/${health.botUsername}`; $('bot-link').textContent = 'View the Telegram bot';}
 }).catch(() => {$('bot-state').textContent = 'Telegram status is unavailable. Browser practice works independently.';});
+
