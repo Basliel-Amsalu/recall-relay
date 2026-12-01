@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "recall-relay",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "d1_databases": [{"binding": "DB", "database_name": "recall-relay", "database_id": "10ba9508-6053-4abb-b054-be5cfd1979e1", "migrations_dir": "migrations"}]
+}
