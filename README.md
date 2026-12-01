@@ -9,7 +9,7 @@ The orange study-club interface is deliberately different from a dashboard or a 
 
 ## Current verification
 
-The Worker and D1 database are deployed. Fourteen automated tests pass using SQLite and simulated Telegram responses. Local browser checks verified revealing, grading, persistent review history after reload, card creation, archive/restore and a mobile layout without horizontal overflow. The practice site is published through a test-and-deploy GitHub Actions workflow. Real Telegram messaging remains pending secure owner setup and separate live verification; a configured health flag alone is not proof that replies were delivered.
+The Worker and D1 database are deployed. Fourteen automated tests pass using SQLite and simulated Telegram responses. Local browser checks verified revealing, grading, persistent review history after reload, card creation, archive/restore and a mobile layout without horizontal overflow. The practice site is published through a test-and-deploy GitHub Actions workflow. Real Telegram verification is complete: the owner securely configured @recallrelaybot and confirmed add → study → reveal → Good in the explicitly authorized private test chat. Aggregate D1 counters independently confirm saved cards, recorded reviews and delivered replies; no credentials or message contents were inspected. Production browser grading and reload persistence also passed. These are functional integration checks, not learning-efficacy results.
 
 ## Try the practice room
 
@@ -106,3 +106,4 @@ Enable GitHub Pages with GitHub Actions as its build source. The workflow runs t
 - Explore a different verified free Python hosting provider for a later AI project; avoid depending on sleeping free servers for reliable webhook replies.
 
 Built by [Basliel Amsalu](https://github.com/Basliel-Amsalu). See [DESIGN.md](DESIGN.md) for the visual direction.
+
